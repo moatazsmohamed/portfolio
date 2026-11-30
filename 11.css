@@ -8866,3 +8866,6 @@ body.light-mode .gallery-note {
         margin-top: 18px;
     }
 }
+
+/* زرار ثانوي مخفي (مشروع كوده خاص) */
+.project-btn[hidden] { display: none !important; }
