@@ -579,9 +579,9 @@ const projectData = [
     },
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Vercel'],
     primaryText: { ar: 'زور المعرض', en: 'Visit the showcase' },
-    primaryLink: 'https://moataz-portfolio-v3.vercel.app',
+    primaryLink: 'https://moataz-mohamed.vercel.app',
     secondaryText: { ar: 'اطلب فكرة', en: 'Send an idea' },
-    secondaryLink: 'https://moataz-portfolio-v3.vercel.app/#contact',
+    secondaryLink: 'https://moataz-mohamed.vercel.app/#contact',
     previewImage: 'img/gallery-v3.webp'
   },
 
