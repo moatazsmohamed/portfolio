@@ -142,7 +142,7 @@ const translations = {
     /* قسم الهيرو */
     welcome: 'مرحبًا! أنا معتز محمد',
     heroStatus: 'متاح للتدريب والوظائف المبتدئة',
-    statProjectsLabel: 'مشاريع منشورة',
+    statProjectsLabel: 'مشاريع مختارة',
     statTechLabel: 'تقنيات في الشغل اليومي',
     statLocationLabel: 'الموقع',
     statLocationValue: 'الإسكندرية، مصر',
@@ -217,7 +217,7 @@ const translations = {
     numberVisits: 'زيارة للموقع',
     numberVisitors: 'زائر',
     numberClients: 'عميل',
-    numberProjects: 'مشروع منشور',
+    numberProjects: 'مشاريع مختارة',
     numbersNote: 'أرقام بتتحدّث باستمرار — لمحة سريعة عن حركة الموقع.',
     projectName: 'مدار — إدارة فريق العمل',
     projectDescription: 'منصة سحابية متعددة الشركات لإدارة فرق العمل: مهام يومية وتايمر، أقسام وصلاحيات، تقارير شهرية، ولوحة مطوّر — بواجهة عربية كاملة.',
@@ -374,7 +374,7 @@ const translations = {
     /* Hero section */
     welcome: "Welcome! I'm Moataz Mohamed",
     heroStatus: 'Open to internships & junior roles',
-    statProjectsLabel: 'Live projects',
+    statProjectsLabel: 'Selected projects',
     statTechLabel: 'Technologies in use',
     statLocationLabel: 'Based in',
     statLocationValue: 'Alexandria, EG',
@@ -449,7 +449,7 @@ const translations = {
     numberVisits: 'Site visits',
     numberVisitors: 'Visitors',
     numberClients: 'Clients',
-    numberProjects: 'Live projects',
+    numberProjects: 'Selected projects',
     numbersNote: 'Counters that keep moving — a quick snapshot of site activity.',
     projectName: 'Madar — Team Management',
     projectDescription: 'A multi-tenant cloud platform for team operations: daily tasks with timers, departments and permissions, monthly reports, and a developer panel — with a fully Arabic interface.',
@@ -579,9 +579,9 @@ const projectData = [
     },
     tech: ['HTML5', 'CSS3', 'JavaScript', 'Supabase', 'Vercel'],
     primaryText: { ar: 'زور المعرض', en: 'Visit the showcase' },
-    primaryLink: 'https://moataz-portfolio-v3.vercel.app',
+    primaryLink: 'https://moataz-mohamed.vercel.app',
     secondaryText: { ar: 'اطلب فكرة', en: 'Send an idea' },
-    secondaryLink: 'https://moataz-portfolio-v3.vercel.app/#contact',
+    secondaryLink: 'https://moataz-mohamed.vercel.app/#contact',
     previewImage: 'img/gallery-v3.webp'
   },
 
@@ -596,8 +596,6 @@ const projectData = [
     tech: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL', 'Vercel'],
     primaryText: { ar: 'زيارة مدار', en: 'Visit Madar' },
     primaryLink: 'https://madar-m.vercel.app/login',
-    secondaryText: { ar: 'جيت هاب', en: 'GitHub' },
-    secondaryLink: 'https://github.com/moatazsmohamed/madar',
     previewImage: 'img/madar-login.webp'
   },
 
@@ -628,8 +626,6 @@ const projectData = [
     tech: ['HTML5', 'CSS3', 'JavaScript', 'WhatsApp Orders', 'Supabase', 'Vercel'],
     primaryText: { ar: 'زيارة المتجر', en: 'Visit Store' },
     primaryLink: 'https://tafrawear.vercel.app',
-    secondaryText: { ar: 'جيت هاب', en: 'GitHub' },
-    secondaryLink: 'https://github.com/moatazsmohamed/12.tafra',
     previewImage: 'img/tafra-preview.webp'
   },
 
@@ -672,8 +668,6 @@ const projectData = [
     tech: ['Next.js 15', 'TypeScript', 'Supabase', 'AES-256-GCM', 'Tailwind', 'Vercel'],
     primaryText: { ar: 'افتح الخزنة', en: 'Open the Vault' },
     primaryLink: 'https://webvault-app.vercel.app',
-    secondaryText: { ar: 'جيت هاب', en: 'GitHub' },
-    secondaryLink: 'https://github.com/moatazsmohamed/webvault',
     previewImage: 'img/webvault-preview.webp'
   },
 ];
@@ -1099,8 +1093,15 @@ function updateProjectCard(language) {
   }
 
   if (projectSecondaryBtn) {
-    projectSecondaryBtn.textContent = project.secondaryText[currentLanguage] || project.secondaryText.en;
-    projectSecondaryBtn.setAttribute('href', project.secondaryLink);
+    /* المشاريع اللي كودها خاص مفيهاش زرار تاني: ما نعرضش لينك بيودّي الزائر على 404 */
+    const hasSecondary = Boolean(project.secondaryLink && project.secondaryText);
+    projectSecondaryBtn.hidden = !hasSecondary;
+    if (!hasSecondary) {
+      projectSecondaryBtn.removeAttribute('href');
+    } else {
+      projectSecondaryBtn.textContent = project.secondaryText[currentLanguage] || project.secondaryText.en;
+      projectSecondaryBtn.setAttribute('href', project.secondaryLink);
+    }
   }
 }
 
@@ -1172,7 +1173,7 @@ function stepProject(direction) {
 /* عدّاد المشاريع في الهيرو — نفس إجمالي المشاريع المعروض في قسم الأرقام */
 const heroStatProjects = document.getElementById('heroStatProjects');
 if (heroStatProjects) {
-  heroStatProjects.textContent = '08';
+  heroStatProjects.textContent = String(projectData.length).padStart(2, '0');
 }
 
 /* زر "تغيير المشروع" — بينقل للمشروع اللي بعده */
@@ -3200,7 +3201,7 @@ document.addEventListener('keydown', function (event) {
    ============================================================================ */
 (function () {
   const SITE_CLIENT_COUNT = 6;
-  const SITE_PROJECT_COUNT = 8;
+  const SITE_PROJECT_COUNT = projectData.length;
   const STORE_KEY = 'portfolioUsageCounters';
   const VISIT_GAP = 45000;
   const LIVE_MIN = 9000;
@@ -3225,7 +3226,7 @@ document.addEventListener('keydown', function (event) {
     clientsEl.textContent = SITE_CLIENT_COUNT + '+';
   }
   if (projectsEl) {
-    projectsEl.textContent = SITE_PROJECT_COUNT + '+';
+    projectsEl.textContent = String(SITE_PROJECT_COUNT);
   }
 
   function randomBetween(min, max) {
@@ -3284,8 +3285,9 @@ document.addEventListener('keydown', function (event) {
     return isNaN(parsed) ? 0 : parsed;
   }
 
-  function formatCount(value) {
-    return value + '+';
+  /* عدّاد المشاريع رقم دقيق من بيانات البطاقات، من غير علامة + */
+  function formatCount(value, element) {
+    return element === projectsEl ? String(value) : value + '+';
   }
 
   function countUp(element, target, from, duration) {
@@ -3293,12 +3295,12 @@ document.addEventListener('keydown', function (event) {
       return;
     }
     if (reduceMotion || !window.requestAnimationFrame) {
-      element.textContent = formatCount(target);
+      element.textContent = formatCount(target, element);
       return;
     }
     const start = typeof from === 'number' ? from : currentValue(element);
     if (start === target) {
-      element.textContent = formatCount(target);
+      element.textContent = formatCount(target, element);
       return;
     }
     const ms = typeof duration === 'number' ? duration : 850;
@@ -3306,11 +3308,11 @@ document.addEventListener('keydown', function (event) {
     function tick(now) {
       const progress = Math.min(Math.max((now - startedAt) / ms, 0), 1);
       const eased = 1 - Math.pow(1 - progress, 3);
-      element.textContent = formatCount(Math.round(start + (target - start) * eased));
+      element.textContent = formatCount(Math.round(start + (target - start) * eased), element);
       if (progress < 1) {
         window.requestAnimationFrame(tick);
       } else {
-        element.textContent = formatCount(target);
+        element.textContent = formatCount(target, element);
       }
     }
     window.requestAnimationFrame(tick);
